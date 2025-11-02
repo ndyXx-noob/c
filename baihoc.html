@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thư viện ảnh tương tác</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f2f2f2;
+    }
+
+    #image {
+      width: 600px;
+      height: 350px;
+      border: 3px solid #555;
+      margin: 20px auto;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center;
+      line-height: 350px;
+      color: #333;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .preview {
+      width: 120px;
+      height: 80px;
+      margin: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.3s, border 0.3s;
+    }
+
+    .preview:hover {
+      border: 2px solid #666;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Thư viện ảnh tương tác bằng JavaScript</h2>
+
+  <div id="image">
+    Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.
+  </div>
+
+  <!-- Ảnh nhỏ -->
+  <img class="preview" src="https://picsum.photos/id/1015/600/350" 
+       alt="Phong cảnh núi non" 
+       onmouseover="upDate(this)" 
+       onmouseout="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1025/600/350" 
+       alt="Chú chó đáng yêu" 
+       onmouseover="upDate(this)" 
+       onmouseout="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1035/600/350" 
+       alt="Cánh đồng xanh" 
+       onmouseover="upDate(this)" 
+       onmouseout="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1041/600/350" 
+       alt="Biển hoàng hôn" 
+       onmouseover="upDate(this)" 
+       onmouseout="unDo()">
+
+  <script>
+    // Hàm khi chuột di vào ảnh
+    function upDate(previewPic) {
+      console.log("Hover on:", previewPic.alt); // Kiểm tra trong console
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.innerHTML = previewPic.alt;
+    }
+
+    // Hàm khi chuột rời ảnh
+    function unDo() {
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.innerHTML = "Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.";
+    }
+  </script>
+
+</body>
+</html>
